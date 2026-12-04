@@ -21,6 +21,9 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL("https://ananyahisolutions.com"),
+  alternates: {
+    canonical: "./",
+  },
   title: "Ananya Hi Solutions | Professional Web Design & Digital Marketing Agency",
   description: "Ananya Hi Solutions is a premium Web Design & Digital Marketing agency in Hyderabad, delivering creative solutions that help businesses grow online.",
   keywords: "web design, digital marketing, mobile application, ecommerce application, video production, software development, Hyderabad, digital agency",
@@ -54,6 +57,34 @@ export default function RootLayout({ children }) {
         className="min-h-full font-sans antialiased bg-slate-50 text-slate-900 transition-colors duration-300"
         suppressHydrationWarning={true}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ProfessionalService",
+              name: "Ananya Hi Solutions",
+              url: "https://ananyahisolutions.com/",
+              logo: "https://ananyahisolutions.com/logo.png",
+              telephone: "+91-7673935353",
+              email: "info@ananyahisolutions.com",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress:
+                  "Flat No. 502, Riviera Apartments, Dwarakapuri, Punjagutta",
+                addressLocality: "Hyderabad",
+                addressRegion: "Telangana",
+                postalCode: "500082",
+                addressCountry: "IN",
+              },
+              sameAs: [
+                "https://www.facebook.com/AnanyaHiSolutions/",
+                "https://www.instagram.com/ananyahisolutions/",
+                "https://www.linkedin.com/company/ananya-hi-solutions/",
+              ],
+            }),
+          }}
+        />
         <ServicesProvider>
           {children}
         </ServicesProvider>
